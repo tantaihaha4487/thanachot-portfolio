@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { minecraftMods } from "../lib/site-content";
 
 export default function MinecraftMods() {
@@ -11,8 +12,7 @@ export default function MinecraftMods() {
         <p className="editorial-kicker">Fabric and server tools</p>
         <h2 id="minecraft-mods-heading">Minecraft Mods</h2>
         <p>
-          Focused utilities designed to feel native in play and stay friendly
-          to multiplayer servers.
+          Small mods and utilities for players and multiplayer servers.
         </p>
       </div>
 
@@ -30,7 +30,7 @@ export default function MinecraftMods() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {link.label} <span aria-hidden="true">↗</span>
+                  {link.label} <ArrowUpRight aria-hidden="true" size={14} />
                 </a>
               ))}
             </div>

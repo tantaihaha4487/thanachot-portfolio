@@ -1,6 +1,6 @@
 import type React from "react";
 import Image from "next/image";
-import { PROFILE_IMAGE, SITE_TITLE } from "../lib/site-content";
+import { PROFILE_IMAGE, SITE_NAME, SITE_ROLE } from "../lib/site-content";
 
 function AccentLink({
   href,
@@ -22,29 +22,28 @@ export default function ProfileStory() {
   return (
     <section id="about" className="editorial-story">
       <div className="editorial-story__content">
-        <p className="editorial-kicker">A little about me</p>
-        <h1>{SITE_TITLE}</h1>
+        <p className="editorial-kicker">About me</p>
+        <h1>{SITE_NAME}<span className="editorial-story__role">{SITE_ROLE}</span></h1>
         <div className="editorial-story__copy">
           <p>
-            I&apos;m Thanachot Phomthong, or{" "}
+            My name in Thai is{" "}
             <span lang="th" className="whitespace-nowrap">
               ธนโชติ พรมทอง
-            </span>{" "}
-            in Thai. Online, I&apos;m known as tantaihaha4487 and tantaihaha.
-            I&apos;m a Bangkok-based developer building Fabric Minecraft mods,
-            TypeScript tools, and Next.js experiences as practical open-source
-            software.
+            </span>. Online, I go by tantaihaha4487 and tantaihaha.
+            I study Data Science and Software Innovation (DSSI) at Ubon
+            Ratchathani University. I build web tools with TypeScript and
+            Next.js, and develop Fabric Minecraft mods.
           </p>
           <p>
-            I like projects that solve a real workflow problem while still
-            leaving room to experiment. You can follow the code on{" "}
+            Most of my web projects start with a workflow I want to improve. You can find
+            my public code on{" "}
             <AccentLink
               href="https://github.com/tantaihaha4487"
               className="accent-violet"
             >
               GitHub
             </AccentLink>{" "}
-            and install my Minecraft work from{" "}
+            and download my Minecraft mods on{" "}
             <AccentLink
               href="https://modrinth.com/user/tantaihaha4487"
               className="accent-emerald"
@@ -54,9 +53,8 @@ export default function ProfileStory() {
             .
           </p>
           <p>
-            Project Mashiro is my creative corner: an AI VTuber experiment and
-            a reminder that useful engineering can also be playful, personal,
-            and a little strange.
+            I also work on Mashiro, an AI VTuber experiment where I get to play
+            with character design and conversational AI.
           </p>
         </div>
         <Image

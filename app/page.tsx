@@ -1,3 +1,4 @@
+import Copyright from "./components/Copyright";
 import HeroSection from "./components/HeroSection";
 import MinecraftMods from "./components/MinecraftMods";
 import PhotoGallery from "./components/PhotoGallery";
@@ -17,6 +18,7 @@ export default function Home() {
       <PhotoGallery />
       <footer className="editorial-footer">
         <p>&quot;Fake it till you make it&quot;</p>
+        <p>For work or collaborations, find me on GitHub or X.</p>
         <nav aria-label="Profile links" className="editorial-footer__links">
           {profileLinks.map((link) => (
             <a
@@ -29,7 +31,7 @@ export default function Home() {
             </a>
           ))}
         </nav>
-        <p>Copyright 2026 Thanachot Phomthong</p>
+        <Copyright initialYear={new Date().getFullYear()} />
         <p>
           Inspired by{" "}
           <a href="https://saltyaom.com/" target="_blank" rel="noopener noreferrer">

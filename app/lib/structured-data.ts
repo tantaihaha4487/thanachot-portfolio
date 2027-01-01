@@ -50,13 +50,13 @@ export const structuredData = {
       knowsAbout: [
         "Fabric Minecraft mod development",
         "TypeScript",
+        "Python",
         "Next.js",
         "React",
         "Open-source software",
       ],
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Bangkok",
         addressCountry: "TH",
       },
       nationality: {
