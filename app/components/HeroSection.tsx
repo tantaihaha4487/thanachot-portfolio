@@ -20,7 +20,7 @@ function StaticCinematicHero() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/25 to-transparent opacity-[0.58]"
+        className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/25 to-transparent opacity-[0.75]"
       />
       <div
         aria-hidden="true"
@@ -32,6 +32,7 @@ function StaticCinematicHero() {
       >
         <div className="cinematic-hero-portrait-layer absolute -inset-8" />
       </div>
+      <div aria-hidden="true" className="cinematic-foreground-shade pointer-events-none absolute inset-0 z-[25]" />
       <div className="cinematic-content relative z-30 flex h-full max-w-7xl items-center px-12 xl:px-20">
         <HeroContent />
       </div>

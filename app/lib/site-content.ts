@@ -1,9 +1,9 @@
 export const SITE_URL = "https://www.thanachot.xyz";
 export const SITE_NAME = "Thanachot Phomthong";
-export const SITE_TITLE =
-  "Thanachot Phomthong — Minecraft Mod & Web Developer";
+export const SITE_ROLE = "Software Developer & DSSI Student";
+export const SITE_TITLE = `Thanachot Phomthong | ${SITE_ROLE}`;
 export const SITE_DESCRIPTION =
-  "Thanachot Phomthong is a Bangkok-based developer known as tantaihaha4487, building Fabric Minecraft mods, TypeScript tools, and practical open-source software.";
+  "Thanachot Phomthong is a software developer and DSSI student at Ubon Ratchathani University, building web tools, Fabric Minecraft mods, and open-source software.";
 
 export const PROFILE_IMAGE =
   "/images/thanachot-phomthong-school-portrait.webp";
@@ -38,11 +38,40 @@ export interface WorkItem {
 
 export const selectedWork = [
   {
+    id: "kebngein",
+    title: "KebNgein",
+    category: "Web application · Team project",
+    summary:
+      "A payment management tool used by the DSSI program at Ubon Ratchathani University to track payments and review slips. I contribute to the admin UX, validation, testing, and code review.",
+    links: [
+      { label: "View on GitHub", href: "https://github.com/tantaihaha4487/KebNgein" },
+    ],
+    image: undefined,
+  },
+  {
+    id: "rov-draft",
+    title: "RoV Draft",
+    category: "Esports tool · MVP testing",
+    summary:
+      "A pick and ban tool for esports operators with a live OBS overlay. My teammate and I are validating the MVP.",
+    links: [],
+    image: undefined,
+  },
+  {
+    id: "codie",
+    title: "Codie",
+    category: "Education tool · In planning",
+    summary:
+      "A proposed Python auto-grader for a course project. We're designing how students submit code and teachers review results.",
+    links: [],
+    image: undefined,
+  },
+  {
     id: "mashiro",
     title: "Mashiro",
     category: "Creative AI project",
     summary:
-      "A creative AI VTuber and chatbot experiment built around a consistent, playful character persona.",
+      "An AI VTuber and chatbot experiment built around a character named Mashiro.",
     links: [
       {
         label: "View on GitHub",
@@ -61,7 +90,7 @@ export const selectedWork = [
     title: "LabGate",
     category: "TypeScript utility",
     summary:
-      "A TypeScript system for reserving shared Ubuntu lab machines and issuing temporary guest credentials.",
+      "A TypeScript tool to book shared Ubuntu lab machines and issue temporary guest credentials.",
     links: [
       {
         label: "View on GitHub",
@@ -78,7 +107,7 @@ export const minecraftMods = [
     title: "SuperPickaxe",
     category: "Fabric mod",
     summary:
-      "A server-friendly Fabric mod that gives pickaxes balanced 3×3 block breaking.",
+      "A Fabric mod for 3×3 pickaxe mining, balanced for multiplayer servers.",
     links: [
       {
         label: "Modrinth",
@@ -95,7 +124,7 @@ export const minecraftMods = [
     title: "AutoItemInActionBar",
     category: "Fabric and Paper utility",
     summary:
-      "A client-optional Fabric/Paper utility that refills used hotbar and off-hand items from inventory.",
+      "A Fabric and Paper utility that refills hotbar and off-hand items from your inventory.",
     links: [
       {
         label: "Modrinth",
@@ -112,7 +141,7 @@ export const minecraftMods = [
     title: "DeathSound Broadcast",
     category: "Server-side Fabric mod",
     summary:
-      "A server-side Fabric mod that broadcasts a configurable sound to nearby players when a player dies.",
+      "A server-side Fabric mod that plays a configurable sound for nearby players when someone dies.",
     links: [
       {
         label: "Modrinth",
@@ -128,21 +157,21 @@ export const minecraftMods = [
 
 export const heroCards = [
   {
-    eyebrow: "Project",
-    title: "Mashiro",
-    description: "My featured creative project",
-    href: "#mashiro",
-  },
-  {
-    eyebrow: "Open source",
-    title: "GitHub",
-    description: "Repositories and experiments",
+    eyebrow: "Projects",
+    title: "Selected work",
+    description: "What I am building",
     href: "#projects",
   },
   {
+    eyebrow: "Creative AI",
+    title: "Mashiro",
+    description: "My character experiment",
+    href: "#mashiro",
+  },
+  {
     eyebrow: "Minecraft",
-    title: "Modrinth",
-    description: "Mods built for the community",
+    title: "Minecraft mods",
+    description: "Tools for players and servers",
     href: "#mods",
   },
 ] as const;

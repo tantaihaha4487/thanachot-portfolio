@@ -37,8 +37,7 @@ export default function PhotoGallery() {
         <p className="editorial-kicker">Away from the editor</p>
         <h2 id="photography-heading">Selected Photography</h2>
         <p>
-          Small records of classrooms, technology, people, and quiet details
-          around me in Thailand.
+          A few photos of school, technology, and everyday life.
         </p>
       </div>
       <div className="gallery-mosaic">

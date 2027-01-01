@@ -142,7 +142,7 @@ body {
 }
 .editorial-kicker {
   margin: 0 0 1rem;
-  color: #9ca3af;
+  color: #596575;
   font-size: .75rem;
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -151,13 +151,13 @@ body {
   margin: 0 0 1rem;
   color: #000;
   font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-  font-size: 2.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.13;
 }
 .editorial-story__copy {
-  font-size: 1.125rem;
-  line-height: 2rem;
+  font-size: 1.0625rem;
+  line-height: 1.8;
 }
 .editorial-story__copy p { margin: 0 0 1.5rem; }
 .editorial-link {
@@ -165,10 +165,12 @@ body {
   padding: 0 .375rem;
   border-radius: .5rem;
   transition: transform 700ms cubic-bezier(.16, 1, .3, 1), background 300ms ease;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 .editorial-link:hover, .editorial-link:focus-visible { transform: scale(1.1) rotate(0deg); }
-.accent-violet { color: #8b5cf6; background: rgba(139, 92, 246, .1); transform: rotate(-2deg); }
-.accent-emerald { color: #10b981; background: rgba(16, 185, 129, .1); transform: rotate(-1deg); }
+.accent-violet { color: #6d28d9; background: rgba(139, 92, 246, .1); transform: rotate(-2deg); }
+.accent-emerald { color: #047857; background: rgba(16, 185, 129, .1); transform: rotate(-1deg); }
 .editorial-story__portrait {
   display: block;
   width: 100%;
@@ -196,7 +198,7 @@ body {
   font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
   font-size: clamp(2.25rem, 6vw, 3.5rem);
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.12;
   letter-spacing: -.025em;
 }
 .editorial-section-heading > p:last-child {
@@ -223,7 +225,8 @@ body {
   box-shadow: 0 12px 35px rgba(15, 23, 42, .06);
 }
 .editorial-work-card {
-  min-height: 18rem;
+  display: grid;
+  min-height: 14rem;
   padding: 1.5rem;
 }
 .editorial-work-card--illustrated {
@@ -235,12 +238,12 @@ body {
 .editorial-work-card__copy {
   position: relative;
   z-index: 1;
-  align-self: center;
+  align-self: start;
 }
 .editorial-work-card__category {
   margin: 0 0 .75rem;
-  color: #9ca3af;
-  font-size: .7rem;
+  color: #596575;
+  font-size: .75rem;
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -250,7 +253,7 @@ body {
   margin: 0;
   color: #111827;
   font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-  font-size: 2rem;
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
   font-weight: 500;
   line-height: 1.1;
   overflow-wrap: anywhere;
@@ -320,7 +323,7 @@ body {
 .gallery-strip__image { aspect-ratio: 4 / 3; }
 .editorial-footer {
   padding: 2rem 1rem;
-  color: #9ca3af;
+  color: #596575;
   font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
   font-size: .875rem;
   line-height: 1.25rem;
@@ -339,7 +342,6 @@ body {
 }
 @media (min-width: 640px) {
   .editorial-story { padding-top: 3rem; }
-  .editorial-story h1 { font-size: 3rem; }
   .gallery-mosaic { grid-template-columns: 64fr 36fr; }
 }
 @media (min-width: 768px) {
@@ -455,7 +457,7 @@ body {
 
 .cinematic-project-card:hover {
   transform: translateY(-6px);
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: rgba(15, 23, 42, .75);
   border-color: rgba(255, 255, 255, 0.4);
 }
 
@@ -494,7 +496,7 @@ body {
 
 /* ── Focus ring ── */
 *:focus-visible {
-  outline: 1px solid rgba(244, 114, 182, 0.5);
+  outline: 2px solid #7c3aed;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -522,4 +524,71 @@ body {
   .cinematic-social-link {
     transition: none;
   }
+}
+
+/* Portfolio 2027: keep the existing editorial layout, with stable controls. */
+.cinematic-hero a:focus-visible,
+.cinematic-content a:focus-visible {
+  outline-color: #fff;
+}
+.editorial-work-card__category {
+  letter-spacing: .08em;
+  line-height: 1.5;
+}
+.editorial-work-card__copy > p:not(.editorial-work-card__category),
+.editorial-mod-card > p:not(.editorial-work-card__category) {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.editorial-work-card__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+@media (max-width: 479px) {
+  .editorial-work-card--illustrated {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editorial-work-card__art {
+    height: 11rem;
+    justify-self: center;
+    width: 8.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .editorial-link,
+  .editorial-story__portrait,
+  .gallery-image img,
+  .cinematic-project-card,
+  .cinematic-social-link { transition: none; transform: none !important; }
+}
+
+@media (max-height: 560px) {
+  [data-cinematic-hero] { display: none; }
+}
+
+.editorial-story__role {
+  display: block;
+  margin-top: .65rem;
+  color: #4b5563;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.editorial-work-card__links a { gap: .25rem; }
+.cinematic-foreground-shade {
+  background: linear-gradient(90deg, rgba(0,0,0,.65), rgba(0,0,0,.42) 35%, rgba(0,0,0,.08) 57%, transparent 75%);
+}
+
+/* Retain the cinematic scroll reveal. Keyboard navigation must reveal
+   focused content even before the scroll-driven animation completes. */
+.cinematic-content:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+[data-cinematic-hero]:has(.cinematic-content:focus-within) .cinematic-foreground-shade {
+  opacity: 1 !important;
 }

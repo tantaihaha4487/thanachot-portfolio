@@ -17,11 +17,11 @@ test("canonical identity metadata is concise and consistent", async () => {
   assert.equal(SITE_URL, "https://www.thanachot.xyz");
   assert.equal(
     SITE_TITLE,
-    "Thanachot Phomthong — Minecraft Mod & Web Developer",
+    "Thanachot Phomthong | Software Developer & DSSI Student",
   );
   assert.equal(
     SITE_DESCRIPTION,
-    "Thanachot Phomthong is a Bangkok-based developer known as tantaihaha4487, building Fabric Minecraft mods, TypeScript tools, and practical open-source software.",
+    "Thanachot Phomthong is a software developer and DSSI student at Ubon Ratchathani University, building web tools, Fabric Minecraft mods, and open-source software.",
   );
 
   const layout = await readFile("app/layout.tsx", "utf8");
@@ -59,12 +59,15 @@ test("robots and sitemap expose crawlable www URLs without invented freshness", 
   assert.doesNotMatch(sitemap, /lastModified|changeFrequency|priority/);
 });
 
-test("the page has five curated projects and every section is rendered", async () => {
-  assert.equal(selectedWork.length, 2);
+test("the page has eight curated projects and every section is rendered", async () => {
+  assert.equal(selectedWork.length, 5);
   assert.equal(minecraftMods.length, 3);
   assert.deepEqual(
     [...selectedWork, ...minecraftMods].map((item) => item.title),
     [
+      "KebNgein",
+      "RoV Draft",
+      "Codie",
       "Mashiro",
       "LabGate",
       "SuperPickaxe",
@@ -99,16 +102,16 @@ test("one descriptive H1 carries identity and niche terms", async () => {
   const profile = sources[3];
 
   assert.equal(h1Count, 1);
-  assert.match(profile, /<h1>\{SITE_TITLE\}<\/h1>/);
+  assert.match(profile, /<h1>\{SITE_NAME\}<span className="editorial-story__role">\{SITE_ROLE\}<\/span><\/h1>/);
   for (const term of [
     "tantaihaha4487",
     "tantaihaha",
     "ธนโชติ พรมทอง",
-    "Bangkok",
+    "Ubon",
     "Fabric",
     "TypeScript",
     "Next.js",
-    "open-source",
+    "public code",
   ]) {
     assert.match(profile, new RegExp(term.replace(".", "\\.")));
   }
@@ -134,4 +137,27 @@ test("optimized content images have unique filenames and useful alt text", async
     assert.ok(image.alt.length >= 40, image.alt);
     assert.equal(absoluteUrl(image.src).startsWith(`${SITE_URL}/images/`), true);
   }
+});
+
+test("copyright reconciles the prerendered year with the current browser year", async () => {
+  const page = await readFile("app/page.tsx", "utf8");
+  const copyright = await readFile("app/components/Copyright.tsx", "utf8");
+  assert.match(page, /<Copyright initialYear=\{new Date\(\).getFullYear\(\)\}/);
+  assert.match(copyright, /new Date\(\).getFullYear\(\)/);
+  assert.match(copyright, /useSyncExternalStore\(subscribe, currentYear, \(\) => initialYear\)/);
+  assert.match(copyright, /clearInterval/);
+  assert.doesNotMatch(page, /Copyright 20\d{2}/);
+});
+
+test("active portfolio copy has no em dash or obsolete location claim", async () => {
+  const files = ["app/page.tsx", "app/lib/site-content.ts", "app/lib/structured-data.ts",
+    "app/components/HeroContent.tsx", "app/components/ProfileStory.tsx",
+    "app/components/SelectedWork.tsx", "app/components/MinecraftMods.tsx",
+    "app/components/PhotoGallery.tsx", "app/opengraph-image.tsx"];
+  for (const file of files) {
+    const source = await readFile(file, "utf8");
+    assert.doesNotMatch(source, /—|Bangkok/, file);
+  }
+  assert.deepEqual(selectedWork.filter((project) => !project.links.length).map(p => p.id),
+    ["rov-draft", "codie"]);
 });

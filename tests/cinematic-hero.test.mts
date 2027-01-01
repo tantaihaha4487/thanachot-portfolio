@@ -58,6 +58,8 @@ test("cinematic module retains scroll, pointer, and reduced-motion behavior", as
   assert.match(source, /target: heroRef/);
   assert.match(source, /onPointerMove/);
   assert.match(source, /pointerEvents: prefersReducedMotion/);
+  assert.match(source, /contentOpacity/);
+  assert.match(source, /contentPointerEvents/);
   assert.match(source, /cinematic-intro/);
   assert.match(source, /cinematic-content/);
   assert.match(content, /data-cinematic-socials/);
@@ -102,4 +104,11 @@ test("navbar consumes the cinematic visibility contract", async () => {
   assert.match(source, /shouldShowNavbar/);
   assert.match(source, /data-cinematic-hero/);
   assert.match(source, /cinematic-navbar/);
+});
+
+test("keyboard focus reveals scroll-animated content and editorial links retain tilt", async () => {
+  const styles = await readFile("app/globals.css", "utf8");
+  assert.match(styles, /\.cinematic-content:focus-within[\s\S]*?opacity: 1 !important/);
+  assert.match(styles, /\.accent-violet[^}]+rotate\(-2deg\)/);
+  assert.match(styles, /\.accent-emerald[^}]+rotate\(-1deg\)/);
 });

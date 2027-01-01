@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   SITE_NAME,
+  SITE_ROLE,
   SITE_TITLE,
   SOCIAL_PREVIEW_BACKGROUND,
 } from "./lib/site-content";
@@ -73,7 +74,7 @@ export default async function Image() {
               marginBottom: 16,
             }}
           >
-            Developer · Creator · Builder
+            Software developer · DSSI student
           </div>
           <div style={{ display: "flex", fontSize: 72, fontWeight: 700, lineHeight: 1 }}>
             {SITE_NAME}
@@ -86,7 +87,7 @@ export default async function Image() {
               color: "rgba(255,255,255,0.85)",
             }}
           >
-            Minecraft Mod &amp; Web Developer
+            {SITE_ROLE}
           </div>
           <div
             style={{

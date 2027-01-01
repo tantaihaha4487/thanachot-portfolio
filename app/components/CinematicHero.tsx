@@ -121,6 +121,11 @@ export default function CinematicHero({
       </motion.div>
 
       <motion.div
+        aria-hidden="true"
+        className="cinematic-foreground-shade pointer-events-none absolute inset-0 z-[25]"
+        style={{ opacity: prefersReducedMotion ? 1 : contentOpacity }}
+      />
+      <motion.div
         className="cinematic-content relative z-30 flex h-full max-w-7xl items-center px-12 xl:px-20"
         style={{
           opacity: prefersReducedMotion ? 1 : contentOpacity,

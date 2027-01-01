@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { selectedWork } from "../lib/site-content";
 
@@ -9,11 +10,10 @@ export default function SelectedWork() {
       aria-labelledby="selected-work-heading"
     >
       <div className="editorial-section-heading">
-        <p className="editorial-kicker">Things I build</p>
+        <p className="editorial-kicker">Projects</p>
         <h2 id="selected-work-heading">Selected Work</h2>
         <p>
-          Open-source projects where practical engineering meets personal
-          curiosity.
+          A mix of team projects, course proposals, and personal experiments. Each listing reflects where the project stands.
         </p>
       </div>
 
@@ -28,18 +28,20 @@ export default function SelectedWork() {
               <p className="editorial-work-card__category">{work.category}</p>
               <h3>{work.title}</h3>
               <p>{work.summary}</p>
-              <div className="editorial-work-card__links">
-                {work.links.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {link.label} <span aria-hidden="true">↗</span>
-                  </a>
-                ))}
-              </div>
+              {work.links.length > 0 && (
+                <div className="editorial-work-card__links">
+                  {work.links.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.label} <ArrowUpRight aria-hidden="true" size={14} />
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
             {work.image ? (
               <div className="editorial-work-card__art">
