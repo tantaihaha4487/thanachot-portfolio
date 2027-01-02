@@ -161,3 +161,27 @@ test("active portfolio copy has no em dash or obsolete location claim", async ()
   assert.deepEqual(selectedWork.filter((project) => !project.links.length).map(p => p.id),
     ["rov-draft", "codie"]);
 });
+
+test("Minecraft mod logos are local, uniquely identified, and decorative beside their names", async () => {
+  assert.equal(new Set(minecraftMods.map((mod) => mod.image.src)).size, 3);
+  for (const mod of minecraftMods) {
+    assert.match(mod.image.src, /^\/images\/mods\/[a-z0-9-]+\.webp$/);
+    assert.equal(mod.image.alt, "");
+    assert.equal(mod.image.width, 96);
+    assert.equal(mod.image.height, 96);
+    const bytes = await readFile(`public${mod.image.src}`);
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+  }
+});
+
+
+test("mod cards prioritize the name, retain actual links, and use a responsive image", async () => {
+  const source = await readFile("app/components/MinecraftMods.tsx", "utf8");
+  const css = await readFile("app/globals.css", "utf8");
+  assert.match(source, /<h3>\{mod.title\}<\/h3>[\s\S]*<Image/);
+  assert.match(source, /sizes="\(min-width: 1024px\) 44px, 40px"/);
+  assert.match(css, /\.editorial-mod-card__identity\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\) auto/);
+  assert.match(css, /@media \(min-width: 1024px\) \{\s*\.editorial-mod-grid/);
+  for (const mod of minecraftMods) assert.equal(mod.links.length, 2);
+});

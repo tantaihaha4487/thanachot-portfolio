@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { minecraftMods } from "../lib/site-content";
 
@@ -19,8 +20,20 @@ export default function MinecraftMods() {
       <div className="editorial-mod-grid">
         {minecraftMods.map((mod) => (
           <article key={mod.id} id={mod.id} className="editorial-mod-card">
-            <p className="editorial-work-card__category">{mod.category}</p>
-            <h3>{mod.title}</h3>
+            <div className="editorial-mod-card__identity">
+              <div className="editorial-mod-card__heading">
+                <h3>{mod.title}</h3>
+                <p className="editorial-mod-card__category">{mod.category}</p>
+              </div>
+              <Image
+                className="editorial-mod-card__icon"
+                src={mod.image.src}
+                alt={mod.image.alt}
+                width={mod.image.width}
+                height={mod.image.height}
+                sizes="(min-width: 1024px) 44px, 40px"
+              />
+            </div>
             <p>{mod.summary}</p>
             <div className="editorial-work-card__links">
               {mod.links.map((link) => (
