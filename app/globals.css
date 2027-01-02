@@ -259,7 +259,7 @@ body {
   overflow-wrap: anywhere;
 }
 .editorial-work-card__copy > p:not(.editorial-work-card__category),
-.editorial-mod-card > p:not(.editorial-work-card__category) {
+.editorial-mod-card > p {
   margin: 1rem 0 0;
   color: #4b5563;
   line-height: 1.75;
@@ -294,8 +294,64 @@ body {
   object-fit: contain;
   object-position: bottom center;
 }
+.editorial-mod-grid {
+  gap: 1rem;
+}
 .editorial-mod-card {
-  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border-color: #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+.editorial-mod-card__identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .75rem;
+}
+.editorial-mod-card__heading {
+  min-width: 0;
+}
+.editorial-mod-card h3 {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.editorial-mod-card__category {
+  margin: .25rem 0 0;
+  color: #64748b;
+  font-size: .8125rem;
+  line-height: 1.45;
+}
+.editorial-mod-card__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: .5rem;
+  object-fit: contain;
+}
+.editorial-mod-card > p {
+  flex: 1;
+  margin-top: .875rem;
+  color: #334155;
+  font-size: .9375rem;
+  line-height: 1.55;
+}
+.editorial-mod-card .editorial-work-card__links {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .editorial-mod-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .editorial-mod-card { padding: 1.5rem; }
+  .editorial-mod-card__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
 .editorial-gallery { padding: 0 1rem 3rem; }
 .editorial-separator {
@@ -346,7 +402,6 @@ body {
 }
 @media (min-width: 768px) {
   .editorial-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .editorial-mod-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .editorial-work-card--illustrated { grid-template-columns: minmax(0, 1fr) 11rem; }
   .gallery-strip { grid-template-columns: repeat(3, 1fr); }
 }
@@ -536,7 +591,7 @@ body {
   line-height: 1.5;
 }
 .editorial-work-card__copy > p:not(.editorial-work-card__category),
-.editorial-mod-card > p:not(.editorial-work-card__category) {
+.editorial-mod-card > p {
   font-size: 1rem;
   line-height: 1.65;
 }

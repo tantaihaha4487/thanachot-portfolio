@@ -104,6 +104,12 @@ export const selectedWork = [
 export const minecraftMods = [
   {
     id: "superpickaxe",
+    image: {
+      src: "/images/mods/superpickaxe.webp",
+      alt: "",
+      width: 96,
+      height: 96,
+    },
     title: "SuperPickaxe",
     category: "Fabric mod",
     summary:
@@ -121,6 +127,12 @@ export const minecraftMods = [
   },
   {
     id: "auto-item-in-action-bar",
+    image: {
+      src: "/images/mods/autoiteminactionbar.webp",
+      alt: "",
+      width: 96,
+      height: 96,
+    },
     title: "AutoItemInActionBar",
     category: "Fabric and Paper utility",
     summary:
@@ -138,6 +150,12 @@ export const minecraftMods = [
   },
   {
     id: "deathsound-broadcast",
+    image: {
+      src: "/images/mods/deathsound-broadcast.webp",
+      alt: "",
+      width: 96,
+      height: 96,
+    },
     title: "DeathSound Broadcast",
     category: "Server-side Fabric mod",
     summary:
