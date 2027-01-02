@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { structuredData } from "../app/lib/structured-data.ts";
 import { access, readFile } from "node:fs/promises";
 
 import {
@@ -17,11 +18,11 @@ test("canonical identity metadata is concise and consistent", async () => {
   assert.equal(SITE_URL, "https://www.thanachot.xyz");
   assert.equal(
     SITE_TITLE,
-    "Thanachot Phomthong | Software Developer & DSSI Student",
+    "Thanachot Phomthong (ธนโชติ พรมทอง) | Software Developer",
   );
   assert.equal(
     SITE_DESCRIPTION,
-    "Thanachot Phomthong is a software developer and DSSI student at Ubon Ratchathani University, building web tools, Fabric Minecraft mods, and open-source software.",
+    "Thanachot Phomthong (ธนโชติ พรมทอง) is a software developer and DSSI student at Ubon Ratchathani University selected for Google Student Ambassador Batch 2.",
   );
 
   const layout = await readFile("app/layout.tsx", "utf8");
@@ -32,17 +33,48 @@ test("canonical identity metadata is concise and consistent", async () => {
   assert.doesNotMatch(layout, /keywords:|alternateLocale|geo\.region|ICBM|classification/);
 });
 
-test("structured data graph describes only the site, profile, and real person", async () => {
-  const schema = await readFile("app/lib/structured-data.ts", "utf8");
-  const graphTypes = [...schema.matchAll(/^\s{6}"@type": "([^"]+)",$/gm)].map(
-    (match) => match[1],
-  );
+test("structured data graph describes only the site, profile, and real person", () => {
+  const graph = structuredData["@graph"];
+  assert.deepEqual(graph.map(node => node["@type"]), ["WebSite", "ProfilePage", "Person"]);
+  const [, profile, person] = graph;
+  assert.deepEqual(profile.mainEntity, { "@id": SITE_URL + "/#person" });
+  assert.equal(profile.name, SITE_TITLE);
+  assert.equal(profile.description, SITE_DESCRIPTION);
+  assert.deepEqual(profile.inLanguage, ["en", "th"]);
+  assert.equal(person["@id"], profile.mainEntity["@id"]);
+  assert.equal(person.name, "Thanachot Phomthong");
+  assert.deepEqual(person.alternateName, ["tantaihaha4487", "tantaihaha", "ธนโชติ พรมทอง"]);
+  assert.equal(person.image.url, absoluteUrl(PROFILE_IMAGE));
+  assert.equal(person.jobTitle, "Software Developer");
+  assert.deepEqual(person.alumniOf, { "@type": "School", name: "Narinukun School" });
+  assert.deepEqual(person.affiliation, {
+    "@type": "CollegeOrUniversity",
+    name: "Ubon Ratchathani University",
+  });
+  assert.deepEqual(person.award, [
+    "LangTake team honorable mention, pre-university project category, UBU Engineering Technology Day 2026",
+    "Team gold medal (first place) at the district competition, lower-secondary Webpage Creation (Text Editor), 70th Student Arts and Crafts Competition (2022 academic year)",
+    "Team bronze medal at the national-level Northeastern regional competition, lower-secondary Webpage Creation (Text Editor), 70th Student Arts and Crafts Competition (2022 academic year)",
+  ]);
+  assert.deepEqual(person.sameAs, [
+    "https://github.com/tantaihaha4487",
+    "https://x.com/TantaiHaha",
+    "https://modrinth.com/user/tantaihaha4487",
+    "https://www.instagram.com/txntai._exec/",
+    "https://www.facebook.com/thanachot.phomthong",
+  ]);
+  assert.doesNotMatch(JSON.stringify(graph), /Organization|dateCreated|dateModified|worksFor|employee|identifier/);
+});
 
-  assert.deepEqual(graphTypes, ["WebSite", "ProfilePage", "Person"]);
-  assert.match(schema, /"@graph"/);
-  assert.match(schema, /PROFILE_IMAGE/);
-  assert.match(schema, /sameAs: sameAsLinks/);
-  assert.doesNotMatch(schema, /Organization|dateCreated|dateModified/);
+test("the bilingual webpage competition block cites both medal results", async () => {
+  const source = await readFile("app/components/EducationRecognition.tsx", "utf8");
+  const section = source.replace(/>\s+/g, ">").replace(/\s+/g, " ");
+  assert.match(section, /Webpage Creation \(Text Editor\) · 70th Student Arts and Crafts Competition/);
+  assert.match(section, /My teammate and I represented Don Mod Daeng Wittayakhom School.*lower-secondary.*2022 academic year.*first place and a gold medal at the district competition/);
+  assert.match(section, /bronze medal at the national-level Northeastern regional competition in Roi Et/);
+  assert.match(section, /<p lang="th">ผมกับเพื่อนร่วมทีม.*ชนะเลิศเหรียญทองระดับเขต.*เหรียญทองแดง งานศิลปหัตถกรรมนักเรียนระดับชาติ ภาคตะวันออกเฉียงเหนือ ครั้งที่ 70 \(ปีการศึกษา 2565\)/);
+  assert.ok(section.includes('href="https://esan70.sillapa.net/sm-ubn1/modules/report/report_winner.php?order=school"'));
+  assert.ok(section.includes('href="https://esan70.sillapa.net/sm-esan/modules/report/report_all_compet_office.php?area_sm=48&area_type_id=2&province_id=76&zone_num=1"'));
 });
 
 test("robots and sitemap expose crawlable www URLs without invented freshness", async () => {
@@ -80,6 +112,7 @@ test("the page has eight curated projects and every section is rendered", async 
   const work = await readFile("app/components/SelectedWork.tsx", "utf8");
   const mods = await readFile("app/components/MinecraftMods.tsx", "utf8");
   const gallery = await readFile("app/components/PhotoGallery.tsx", "utf8");
+  assert.match(page, /<ProfileStory \/>\s*<EducationRecognition \/>\s*<SelectedWork \/>/);
   assert.match(page, /<SelectedWork \/>/);
   assert.match(page, /<MinecraftMods \/>/);
   assert.match(work, /id="projects"/);
@@ -93,6 +126,7 @@ test("one descriptive H1 carries identity and niche terms", async () => {
     "app/components/CinematicHero.tsx",
     "app/components/HeroContent.tsx",
     "app/components/ProfileStory.tsx",
+    "app/components/EducationRecognition.tsx",
     "app/components/SelectedWork.tsx",
     "app/components/MinecraftMods.tsx",
     "app/components/PhotoGallery.tsx",
@@ -152,6 +186,7 @@ test("copyright reconciles the prerendered year with the current browser year", 
 test("active portfolio copy has no em dash or obsolete location claim", async () => {
   const files = ["app/page.tsx", "app/lib/site-content.ts", "app/lib/structured-data.ts",
     "app/components/HeroContent.tsx", "app/components/ProfileStory.tsx",
+    "app/components/EducationRecognition.tsx",
     "app/components/SelectedWork.tsx", "app/components/MinecraftMods.tsx",
     "app/components/PhotoGallery.tsx", "app/opengraph-image.tsx"];
   for (const file of files) {
