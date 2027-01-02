@@ -1,9 +1,9 @@
 export const SITE_URL = "https://www.thanachot.xyz";
 export const SITE_NAME = "Thanachot Phomthong";
 export const SITE_ROLE = "Software Developer & DSSI Student";
-export const SITE_TITLE = `Thanachot Phomthong | ${SITE_ROLE}`;
+export const SITE_TITLE = `${SITE_NAME} (ธนโชติ พรมทอง) | Software Developer`;
 export const SITE_DESCRIPTION =
-  "Thanachot Phomthong is a software developer and DSSI student at Ubon Ratchathani University, building web tools, Fabric Minecraft mods, and open-source software.";
+  "Thanachot Phomthong (ธนโชติ พรมทอง) is a software developer and DSSI student at Ubon Ratchathani University selected for Google Student Ambassador Batch 2.";
 
 export const PROFILE_IMAGE =
   "/images/thanachot-phomthong-school-portrait.webp";

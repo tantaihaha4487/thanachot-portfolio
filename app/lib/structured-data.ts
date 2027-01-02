@@ -1,4 +1,4 @@
-import { sameAsLinks } from "./social-links";
+import { sameAsLinks } from "./social-links.ts";
 import {
   absoluteUrl,
   PROFILE_IMAGE,
@@ -6,7 +6,7 @@ import {
   SITE_NAME,
   SITE_TITLE,
   SITE_URL,
-} from "./site-content";
+} from "./site-content.ts";
 
 export const structuredData = {
   "@context": "https://schema.org",
@@ -17,7 +17,7 @@ export const structuredData = {
       url: SITE_URL,
       name: SITE_NAME,
       alternateName: ["tantaihaha4487", "tantaihaha", "thanachot.xyz"],
-      inLanguage: "en",
+      inLanguage: ["en", "th"],
     },
     {
       "@type": "ProfilePage",
@@ -27,7 +27,7 @@ export const structuredData = {
       description: SITE_DESCRIPTION,
       isPartOf: { "@id": `${SITE_URL}/#website` },
       mainEntity: { "@id": `${SITE_URL}/#person` },
-      inLanguage: "en",
+      inLanguage: ["en", "th"],
     },
     {
       "@type": "Person",
@@ -47,6 +47,16 @@ export const structuredData = {
       jobTitle: "Software Developer",
       description: SITE_DESCRIPTION,
       sameAs: sameAsLinks,
+      alumniOf: { "@type": "School", name: "Narinukun School" },
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: "Ubon Ratchathani University",
+      },
+      award: [
+        "LangTake team honorable mention, pre-university project category, UBU Engineering Technology Day 2026",
+        "Team gold medal (first place) at the district competition, lower-secondary Webpage Creation (Text Editor), 70th Student Arts and Crafts Competition (2022 academic year)",
+        "Team bronze medal at the national-level Northeastern regional competition, lower-secondary Webpage Creation (Text Editor), 70th Student Arts and Crafts Competition (2022 academic year)",
+      ],
       knowsAbout: [
         "Fabric Minecraft mod development",
         "TypeScript",

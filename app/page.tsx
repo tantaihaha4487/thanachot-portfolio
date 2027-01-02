@@ -1,3 +1,4 @@
+import EducationRecognition from "./components/EducationRecognition";
 import Copyright from "./components/Copyright";
 import HeroSection from "./components/HeroSection";
 import MinecraftMods from "./components/MinecraftMods";
@@ -13,6 +14,7 @@ export default function Home() {
     <main className="editorial-page">
       <HeroSection />
       <ProfileStory />
+      <EducationRecognition />
       <SelectedWork />
       <MinecraftMods />
       <PhotoGallery />
